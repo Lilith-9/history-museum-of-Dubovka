@@ -1,0 +1,16 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Удалить - {{ exhibit.name }}{% endblock %}
+
+{% block content %}
+<h2>Удаление экспоната</h2>
+
+<p>Вы уверены, что хотите удалить экспонат "{{ exhibit.name }}"?</p>
+<p>Это действие нельзя будет отменить.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">🗑️ Да, удалить</button>
+    <a href="{% url 'main:exhibit_detail' exhibit.pk %}" class="btn">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Каталог музея · Центр детского творчества{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+</head>
+<body>
+    <!-- ТЕМНО-СЕРАЯ ВЕРХНЯЯ СТРОКА -->
+    <div class="top-bar">
+        <span class="top-bar-left">Центр детского творчества</span>
+        {% if user.is_authenticated %}
+            <a href="{% url 'admin:logout' %}" class="btn-login">Выйти ({{ user.username }})</a>
+        {% else %}
+            <a href="{% url 'admin:login' %}" class="btn-login">Войти в аккаунт</a>
+        {% endif %}
+    </div>
+
+    <!-- БЕЛАЯ СТРОКА: приветствие и кнопки -->
+    <div class="second-bar">
+        <span class="welcome-text">
+            {% if user.is_authenticated %}
+                Добро пожаловать, {{ user.username }}!
+            {% else %}
+                Добро пожаловать!
+            {% endif %}
+        </span>
+        <div class="nav-actions">
+            <a href="{% url 'main:search' %}" class="btn-dark-blue">Поиск</a>
+            {% if user.is_staff %}
+                <a href="{% url 'main:add_exhibit' %}" class="btn-dark-blue">Добавить экспонат</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ОСНОВНАЯ ЧАСТЬ -->
+    <div class="main-layout">
+        <!-- ЛЕВЫЙ СТОЛБЕЦ С РАЗДЕЛАМИ -->
+        <aside class="sidebar">
+            <div class="sidebar-title">Разделы экспонатов</div>
+
+            {% for section in sections %}
+                <a href="{% url 'main:catalog' %}?section={{ section.id }}"
+                    class="section-item">
+                    {{ section.name }}
+                </a>
+            {% empty %}
+                <p>Разделы не добавлены</p>
+            {% endfor %}
+
+            {% if user.is_staff %}
+                <div class="admin-hint">
+                    ➕ <a href="{% url 'admin:main_section_add' %}">Добавить раздел</a>
+                </div>
+            {% else %}
+                <div class="admin-hint">➕ Разделы редактируются администратором</div>
+            {% endif %}
+        </aside>
+
+        <!-- ПРАВАЯ ЗОНА: КОНТЕНТ -->
+        <main class="content-area">
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <script src="{% static 'main/js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Title</title>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--</body>-->
+<!--</html>-->
+
+{% extends 'main/base.html' %}
+
+{% block title %}Каталог - Музей истории Дубовки{% endblock %}
+
+{% block content %}
+<h2>Каталог экспонатов</h2>
+
+<div class="card-grid">
+    {% for exhibit in exhibits %}
+        <a href="{% url 'main:exhibit_detail' exhibit.pk %}" class="museum-card">
+            <div class="card-icon">
+                {% if exhibit.photography %}
+                    <img src="{{ exhibit.photography.url }}" alt="{{ exhibit.name }}">
+                {% else %}
+                    🏛️
+                {% endif %}
+            </div>
+            <div class="card-title">{{ exhibit.name }}</div>
+            <div class="card-meta">{{ exhibit.section.name }} · {{ exhibit.topic }}</div>
+        </a>
+    {% empty %}
+        <p>В этом разделе пока нет экспонатов.</p>
+    {% endfor %}
+</div>
+
+{% if exhibits.has_other_pages %}
+    <div class="pagination">
+        {% if exhibits.has_previous %}
+            <a href="?page={{ exhibits.previous_page_number }}{% if current_section %}&section={{ current_section }}{% endif %}">Назад</a>
+        {% endif %}
+        <span>Страница {{ exhibits.number }} из {{ exhibits.paginator.num_pages }}</span>
+        {% if exhibits.has_next %}
+            <a href="?page={{ exhibits.next_page_number }}{% if current_section %}&section={{ current_section }}{% endif %}">Вперёд</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+
+{% extends 'main/base.html' %}
+
+{% block title %}Главная - Каталог музея · Центр детского творчества{% endblock %}
+
+{% block content %}
+    <!-- Большая надпись КАТАЛОГ -->
+    <h1 class="catalog-heading">Каталог</h1>
+
+    <!-- Тёмно-серая кнопка "Посмотреть все предметы музея" -->
+    <a href="{% url 'main:catalog' %}" class="btn-all-items">Посмотреть все предметы музея</a>
+
+    <!-- Последние 6 добавленных карточек -->
+    <h2 class="recent-title">Последние поступления</h2>
+
+    <div class="card-grid">
+        {% for exhibit in recent_exhibits %}
+            <a href="{% url 'main:exhibit_detail' exhibit.pk %}" class="museum-card">
+                <div class="card-icon">
+                    {% if exhibit.photography %}
+                        <img src="{{ exhibit.photography.url }}" alt="{{ exhibit.name }}">
+                    {% else %}
+                        🏛️
+                    {% endif %}
+                </div>
+                <div class="card-title">{{ exhibit.name }}</div>
+                <div class="card-meta">{{ exhibit.section.name }} · {{ exhibit.topic }}</div>
+            </a>
+        {% empty %}
+            <p>В музее пока нет экспонатов.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

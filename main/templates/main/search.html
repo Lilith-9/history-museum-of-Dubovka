@@ -1,0 +1,36 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Поиск - Музей истории Дубовки{% endblock %}
+
+{% block content %}
+<h2>Поиск по каталогу</h2>
+
+<form method="get" style="margin: 20px 0;">
+    <div style="display: flex; gap: 10px;">
+        {{ form.query }}
+        <button type="submit" class="btn">🔍 Найти</button>
+    </div>
+</form>
+
+{% if query %}
+    <p>Результаты поиска по запросу "{{ query }}": {{ results_count }}</p>
+
+    {% if exhibits %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+            {% for exhibit in exhibits %}
+                <div style="border: 1px solid #ddd; padding: 15px; border-radius: 5px;">
+                    {% if exhibit.photography %}
+                        <img src="{{ exhibit.photography.url }}" alt="{{ exhibit.name }}" style="max-width: 100%; height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <h3>{{ exhibit.name }}</h3>
+                    <p><strong>Тема:</strong> {{ exhibit.topic }}</p>
+                    <p><strong>Раздел:</strong> {{ exhibit.section.name }}</p>
+                    <a href="{% url 'main:exhibit_detail' exhibit.pk %}" class="btn">Подробнее</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>По вашему запросу ничего не найдено.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

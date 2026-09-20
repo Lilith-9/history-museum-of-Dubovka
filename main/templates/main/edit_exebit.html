@@ -1,0 +1,28 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Редактировать - {{ exhibit.name }}{% endblock %}
+
+{% block content %}
+<h2>Редактировать экспонат: {{ exhibit.name }}</h2>
+
+<form method="post" enctype="multipart/form-data" style="max-width: 600px;">
+    {% csrf_token %}
+
+    {% for field in form %}
+        <div style="margin-bottom: 20px;">
+            <label for="{{ field.id_for_label }}" style="display: block; margin-bottom: 5px;">
+                {{ field.label }}:
+            </label>
+            {{ field }}
+            {% if field.errors %}
+                <div style="color: red; margin-top: 5px;">
+                    {{ field.errors }}
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    <button type="submit" class="btn">💾 Сохранить изменения</button>
+    <a href="{% url 'main:exhibit_detail' exhibit.pk %}" class="btn">Отмена</a>
+</form>
+{% endblock %}

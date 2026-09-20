@@ -1,0 +1,28 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Добавить экспонат - Музей истории Дубовки{% endblock %}
+
+{% block content %}
+<h2>Добавить новый экспонат</h2>
+
+<form method="post" enctype="multipart/form-data" style="...">
+    {% csrf_token %}
+
+    {% for field in form %}
+        <div style="...">
+            <label for="{{ field.id_for_label }}" style="display: block; margin-bottom: 5px;">
+                {{ field.label }}:
+            </label>
+            {{ field }}
+            {% if field.errors %}
+                <div style="color: red; margin-top: 5px;">
+                    {{ field.errors }}
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    <button type="submit" class="btn">➕ Добавить экспонат</button>
+    <a href="{% url 'main:catalog' %}" class="btn">Отмена</a>
+</form>
+{% endblock %}
