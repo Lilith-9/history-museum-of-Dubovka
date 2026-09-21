@@ -5,6 +5,7 @@ from django.db.models import Q
 from django.core.paginator import Paginator
 from .models import Exhibit, Section
 from .forms import ExhibitForm, SearchForm
+from django.contrib.auth import logout
 
 
 def is_staff_user(user):
@@ -32,12 +33,14 @@ def index(request):
 def catalog(request):
     """Каталог всех экспонатов"""
     exhibits_list = Exhibit.objects.all().select_related('section')
-    sections = get_sections()
+    sections = Section.objects.all()
 
     # Фильтрация по разделу
     section_id = request.GET.get('section')
+    current_section_obj = None
     if section_id:
         exhibits_list = exhibits_list.filter(section_id=section_id)
+        current_section_obj = Section.objects.filter(id=section_id).first()
 
     # Пагинация
     paginator = Paginator(exhibits_list, 12)
@@ -48,6 +51,7 @@ def catalog(request):
         'exhibits': exhibits,
         'sections': sections,
         'current_section': section_id,
+        'current_section_obj': current_section_obj,  # ← новый объект для заголовка
     }
     return render(request, 'main/catalog.html', context)
 
@@ -64,27 +68,32 @@ def exhibit_detail(request, pk):
 
 
 def search(request):
-    """Поиск по каталогу"""
+    """Поиск по каталогу (работает с русскими буквами)"""
     form = SearchForm(request.GET)
     exhibits = []
     query = ''
     sections = get_sections()
 
     if form.is_valid():
-        query = form.cleaned_data.get('query', '')
+        query = form.cleaned_data.get('query', '').strip()
         if query:
-            exhibits = Exhibit.objects.filter(
-                Q(topic__icontains=query) |
-                Q(name__icontains=query) |
-                Q(information__icontains=query) |
-                Q(section__name__icontains=query)
-            ).select_related('section')
+            query_lower = query.lower()
+
+            # Ищем в Python — регистронезависимо для кириллицы
+            all_exhibits = Exhibit.objects.all().select_related('section')
+            exhibits = [
+                e for e in all_exhibits
+                if query_lower in (e.topic or '').lower()
+                   or query_lower in (e.name or '').lower()
+                   or query_lower in (e.information or '').lower()
+                   or query_lower in (e.section.name or '').lower()
+            ]
 
     context = {
         'form': form,
         'exhibits': exhibits,
         'query': query,
-        'results_count': len(exhibits) if exhibits else 0,
+        'results_count': len(exhibits),
         'sections': sections,
     }
     return render(request, 'main/search.html', context)
@@ -157,3 +166,9 @@ def delete_exhibit(request, pk):
         'sections': sections,
     }
     return render(request, 'main/delete_confirm.html', context)
+
+
+def logout_view(request):
+    """Выход из аккаунта"""
+    logout(request)
+    return redirect('main:index')

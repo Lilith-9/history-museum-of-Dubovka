@@ -1,34 +1,68 @@
 {% extends 'main/base.html' %}
+{% load static %}
 
-{% block title %}{{ exhibit.name }} - Музей истории Дубовки{% endblock %}
+{% block title %}{{ exhibit.name }} · Каталог музея{% endblock %}
 
 {% block content %}
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
-    <div>
+<a href="{% url 'main:catalog' %}{% if exhibit.section %}?section={{ exhibit.section.id }}{% endif %}" class="back-link">
+    ← Назад в каталог
+</a>
+
+<article class="exhibit-detail">
+    <!-- ЛЕВАЯ КОЛОНКА: ФОТО -->
+    <div class="exhibit-photo-block">
         {% if exhibit.photography %}
-            <img src="{{ exhibit.photography.url }}" alt="{{ exhibit.name }}" style="max-width: 100%; border-radius: 10px;">
+            <img src="{{ exhibit.photography.url }}"
+                 alt="{{ exhibit.name }}"
+                 class="exhibit-photo">
         {% else %}
-            <div style="height: 400px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
-                Фотография отсутствует
+            <div class="exhibit-photo-placeholder">
+                <span>📷</span>
+                <p>Фотография отсутствует</p>
             </div>
         {% endif %}
     </div>
 
-    <div>
-        <h1>{{ exhibit.name }}</h1>
-        <p><strong>Тема:</strong> {{ exhibit.topic }}</p>
-        <p><strong>Раздел:</strong> {{ exhibit.section.name }}</p>
-        <p><strong>Информация:</strong></p>
-        <p>{{ exhibit.information }}</p>
-        <p><strong>Добавлено:</strong> {{ exhibit.created_at|date:"d.m.Y H:i" }}</p>
-        <p><strong>Автор:</strong> {{ exhibit.created_by.get_full_name|default:exhibit.created_by.username }}</p>
+    <!-- ПРАВАЯ КОЛОНКА: ИНФОРМАЦИЯ -->
+    <div class="exhibit-info-block">
+        <div class="exhibit-section-badge" style="--badge-color: {{ exhibit.section.color|default:'#c9a86a' }};">
+            {{ exhibit.section.name }}
+        </div>
+
+        <h1 class="exhibit-title">{{ exhibit.name }}</h1>
+
+        {% if exhibit.topic %}
+            <p class="exhibit-topic">{{ exhibit.topic }}</p>
+        {% endif %}
+
+        <div class="exhibit-info-list">
+            {% if exhibit.created_at %}
+                <div class="info-row">
+                    <span class="info-label">Добавлено:</span>
+                    <span class="info-value">{{ exhibit.created_at|date:"d.m.Y" }}</span>
+                </div>
+            {% endif %}
+            {% if exhibit.created_by %}
+                <div class="info-row">
+                    <span class="info-label">Автор:</span>
+                    <span class="info-value">{{ exhibit.created_by.get_full_name|default:exhibit.created_by.username }}</span>
+                </div>
+            {% endif %}
+        </div>
+
+        {% if exhibit.information %}
+            <div class="exhibit-description">
+                <h2>Описание</h2>
+                <p>{{ exhibit.information|linebreaks }}</p>
+            </div>
+        {% endif %}
 
         {% if user.is_staff %}
-            <div style="margin-top: 20px;">
-                <a href="{% url 'main:edit_exhibit' exhibit.pk %}" class="btn">✏️ Редактировать</a>
-                <a href="{% url 'main:delete_exhibit' exhibit.pk %}" class="btn btn-danger">🗑️ Удалить</a>
+            <div class="exhibit-actions">
+                <a href="{% url 'main:edit_exhibit' exhibit.pk %}" class="btn-dark-blue">✏️ Редактировать</a>
+                <a href="{% url 'main:delete_exhibit' exhibit.pk %}" class="btn-danger-outline">🗑️ Удалить</a>
             </div>
         {% endif %}
     </div>
-</div>
+</article>
 {% endblock %}

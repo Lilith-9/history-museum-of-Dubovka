@@ -4,9 +4,14 @@ from django.urls import reverse
 
 
 class Section(models.Model):
-    """Разделы музея"""
     name = models.CharField(max_length=100, verbose_name="Название раздела")
     description = models.TextField(blank=True, verbose_name="Описание")
+    color = models.CharField(
+        max_length=7,
+        default='#c9a86a',
+        verbose_name="Цвет полоски",
+        help_text="HEX-цвет, например #c9a86a"
+    )
 
     class Meta:
         verbose_name = "Раздел"

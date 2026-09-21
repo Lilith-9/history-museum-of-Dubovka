@@ -81,3 +81,37 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
+
+// ============ СВОРАЧИВАНИЕ САЙДБАРА ============
+document.addEventListener('DOMContentLoaded', function() {
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebarToggle');
+
+    if (!sidebar || !toggleBtn) return;
+
+    const toggleText = toggleBtn.querySelector('.toggle-text');
+
+    // Функция установки текста кнопки
+    function updateButtonText(collapsed) {
+        toggleText.textContent = collapsed ? 'Развернуть' : 'Свернуть';
+        toggleBtn.title = collapsed ? 'Развернуть разделы' : 'Свернуть разделы';
+    }
+
+    // Восстанавливаем состояние из localStorage
+    const isCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+    if (isCollapsed) {
+        sidebar.classList.add('collapsed');
+        updateButtonText(true);
+    }
+
+    // Клик по кнопке
+    toggleBtn.addEventListener('click', function() {
+        sidebar.classList.toggle('collapsed');
+        const collapsed = sidebar.classList.contains('collapsed');
+        updateButtonText(collapsed);
+        localStorage.setItem('sidebarCollapsed', String(collapsed));
+    });
+
+
+
+});

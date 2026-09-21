@@ -1,20 +1,19 @@
-<!--<!DOCTYPE html>-->
-<!--<html lang="en">-->
-<!--<head>-->
-<!--    <meta charset="UTF-8">-->
-<!--    <title>Title</title>-->
-<!--</head>-->
-<!--<body>-->
-
-<!--</body>-->
-<!--</html>-->
 
 {% extends 'main/base.html' %}
 
 {% block title %}Каталог - Музей истории Дубовки{% endblock %}
 
 {% block content %}
-<h2>Каталог экспонатов</h2>
+
+
+
+<h2>
+    {% if current_section_obj %}
+        {{ current_section_obj.name }}
+    {% else %}
+        Каталог экспонатов
+    {% endif %}
+</h2>
 
 <div class="card-grid">
     {% for exhibit in exhibits %}
