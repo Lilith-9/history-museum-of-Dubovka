@@ -21,10 +21,9 @@ class Section(models.Model):
     def __str__(self):
         return self.name
 
-
 class Exhibit(models.Model):
     """Экспонаты музея"""
-    topic = models.CharField(max_length=200, verbose_name="Тема")
+    material = models.CharField(max_length=200, blank=True, verbose_name="Материал")
     section = models.ForeignKey(
         Section,
         on_delete=models.CASCADE,
@@ -32,7 +31,7 @@ class Exhibit(models.Model):
         verbose_name="Раздел"
     )
     name = models.CharField(max_length=200, verbose_name="Название")
-    information = models.TextField(verbose_name="Информация")
+    information = models.TextField(verbose_name="Описание")
     photography = models.ImageField(
         upload_to='photos/%Y/%m/%d/',
         blank=True,

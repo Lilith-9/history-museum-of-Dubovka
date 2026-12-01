@@ -7,18 +7,18 @@ class ExhibitForm(forms.ModelForm):
 
     class Meta:
         model = Exhibit
-        fields = ['topic', 'section', 'name', 'information', 'photography']
+        fields = ['section', 'name', 'material', 'information', 'photography']
         widgets = {
-            'topic': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Введите тему'
-            }),
             'section': forms.Select(attrs={
                 'class': 'form-control'
             }),
             'name': forms.TextInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'Введите название'
+            }),
+            'material': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Введите материал'
             }),
             'information': forms.Textarea(attrs={
                 'class': 'form-control',
@@ -30,18 +30,13 @@ class ExhibitForm(forms.ModelForm):
             }),
         }
         labels = {
-            'topic': 'Тема',
             'section': 'Раздел',
             'name': 'Название',
-            'information': 'Информация',
+            'material': 'Материал',
+            'information': 'Описание',
             'photography': 'Фотография',
         }
 
-    def clean_topic(self):
-        topic = self.cleaned_data.get('topic')
-        if not topic:
-            raise forms.ValidationError("Тема обязательна для заполнения")
-        return topic
 
     def clean_section(self):
         section = self.cleaned_data.get('section')

@@ -10,15 +10,14 @@ class SectionAdmin(admin.ModelAdmin):
 
 @admin.register(Exhibit)
 class ExhibitAdmin(admin.ModelAdmin):
-    list_display = ('topic', 'name', 'section', 'created_by', 'created_at')
+    list_display = ('name', 'section', 'material', 'created_by', 'created_at')
     list_filter = ('section', 'created_at')
-    search_fields = ('topic', 'name', 'information')
+    search_fields = ('name', 'material', 'information')
     date_hierarchy = 'created_at'
     readonly_fields = ('created_at', 'updated_at')
-
     fieldsets = (
         ('Основная информация', {
-            'fields': ('topic', 'section', 'name', 'information')
+            'fields': ('section', 'name', 'material', 'information')
         }),
         ('Фотография', {
             'fields': ('photography',)

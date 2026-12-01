@@ -669,3 +669,86 @@ body {
 
 
 }
+/* ===== УНИВЕРСАЛЬНЫЕ ПОЛЯ ФОРМ ===== */
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #2c2c2c;
+    background-color: #fafafa;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.form-control:hover  { border-color: #c9a86a; background: #fff; }
+.form-control:focus  {
+    border-color: #c9a86a;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(201,168,106,.15);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+}
+
+/* Поле выбора файла */
+input[type="file"].form-control { padding: 10px; cursor: pointer; }
+input[type="file"].form-control::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #c9a86a;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s;
+}
+input[type="file"].form-control::file-selector-button:hover { background:#b0904f; }
+
+/* Select с собственной стрелкой */
+select.form-control {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3e%3cpath fill='%23666' d='M6 8L0 0h12z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+/* ===== БЛОК ПОИСКА ===== */
+.search-form {
+    display: flex;
+    gap: 12px;
+    margin: 30px 0;
+    max-width: 720px;
+}
+.search-form .form-control {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 17px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+.search-form .btn {
+    padding: 14px 28px;
+    font-size: 16px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+.exhibit-form     { max-width: 720px; }
+.form-group       { margin-bottom: 22px; }
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+.form-error       { margin-top: 6px; color: #c0392b; font-size: 14px; }

@@ -1,7 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
-from django.db.models import Q
 from django.core.paginator import Paginator
 from .models import Exhibit, Section
 from .forms import ExhibitForm, SearchForm
@@ -83,8 +82,8 @@ def search(request):
             all_exhibits = Exhibit.objects.all().select_related('section')
             exhibits = [
                 e for e in all_exhibits
-                if query_lower in (e.topic or '').lower()
-                   or query_lower in (e.name or '').lower()
+                if query_lower in (e.name or '').lower()
+                   or query_lower in (e.material or '').lower()
                    or query_lower in (e.information or '').lower()
                    or query_lower in (e.section.name or '').lower()
             ]

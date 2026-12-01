@@ -31,14 +31,16 @@
                 Добро пожаловать!
             {% endif %}
         </span>
-        <div class="nav-actions">
-            <a href="{% url 'main:index' %}" class="btn-dark-blue">🏠 Главная</a>
-            <a href="{% url 'main:search' %}" class="btn-dark-blue">Поиск</a>
-            <a href="{% url 'main:catalog' %}" class="btn-dark-blue">Каталог</a>
-            {% if user.is_staff %}
+            <div class="nav-actions">
+                {% if request.resolver_match.url_name != 'index' %}
+                    <a href="{% url 'main:index' %}" class="btn-dark-blue">🏠 Главная</a>
+                {% endif %}
+                <a href="{% url 'main:search' %}" class="btn-dark-blue">Поиск</a>
+                <a href="{% url 'main:catalog' %}" class="btn-dark-blue">Каталог</a>
+                {% if user.is_staff %}
                 <a href="{% url 'main:add_exhibit' %}" class="btn-dark-blue">Добавить экспонат</a>
-            {% endif %}
-</div>
+                {% endif %}
+            </div>
     </div>
 
     <!-- ОСНОВНАЯ ЧАСТЬ -->

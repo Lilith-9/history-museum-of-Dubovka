@@ -31,9 +31,6 @@
 
         <h1 class="exhibit-title">{{ exhibit.name }}</h1>
 
-        {% if exhibit.topic %}
-            <p class="exhibit-topic">{{ exhibit.topic }}</p>
-        {% endif %}
 
         <div class="exhibit-info-list">
             {% if exhibit.created_at %}
@@ -46,6 +43,12 @@
                 <div class="info-row">
                     <span class="info-label">Автор:</span>
                     <span class="info-value">{{ exhibit.created_by.get_full_name|default:exhibit.created_by.username }}</span>
+                </div>
+            {% endif %}
+            {% if exhibit.material %}
+                <div class="info-row">
+                    <span class="info-label">Материал:</span>
+                    <span class="info-value">{{ exhibit.material }}</span>
                 </div>
             {% endif %}
         </div>
